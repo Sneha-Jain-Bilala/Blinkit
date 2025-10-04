@@ -13,9 +13,7 @@ class _LoginscreenState extends State<Loginscreen> {
   @override
   Widget build(BuildContext context) {
     return  Scaffold(
-        appBar : AppBar(
-            title: Text("Login Screen"),
-        ),
+        
 
         body :Center(
           child: Column(
@@ -84,7 +82,7 @@ style: ElevatedButton.styleFrom(
 
  SizedBox(height: 30),
 
- Uihelper.customText("or login with phone number", Color(0XFF269237), FontWeight.w400, 140,),
+ Uihelper.customText("or login with phone number", Color(0XFF269237), FontWeight.w400, 10,),
 
 
 

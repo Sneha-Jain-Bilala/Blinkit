@@ -13,10 +13,9 @@ class BottomNavScreen extends StatefulWidget {
 }
 
 class _BottomNavScreenState extends State<BottomNavScreen> {
-
   int currentIndex = 0;
 
-  List<Widget> pages =[
+  List<Widget> pages = [
     Homescren(),
     CartScreen(),
     CategoryScreen(),
@@ -25,25 +24,35 @@ class _BottomNavScreenState extends State<BottomNavScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      body: IndexedStack(index: currentIndex, children: pages),
 
-      body: IndexedStack(
-        index: currentIndex,
-        children : pages,
+      bottomNavigationBar: BottomNavigationBar(
+        items: [
+          BottomNavigationBarItem(
+            icon: Uihelper.customImage(img: "home1.png"),
+            label: "Home",
+          ),
+          BottomNavigationBarItem(
+            icon: Uihelper.customImage(img: "shopping-bag1.png"),
+            label: "Cart",
+          ),
+          BottomNavigationBarItem(
+            icon: Uihelper.customImage(img: "category1.png"),
+            label: "Categories",
+          ),
+          BottomNavigationBarItem(
+            icon: Uihelper.customImage(img: "printer1.png"),
+            label: "Print",
+          ),
+        ],
+        type: BottomNavigationBarType.shifting,
+        currentIndex: currentIndex,
+        onTap: (index) {//index hume wapas milta hh function se, index se list 
+          setState(() {
+            currentIndex = index;
+          });
+        },
       ),
-
-      bottomNavigationBar: BottomNavigationBar(items: [
-        BottomNavigationBarItem(icon: Uihelper.customImage(img: "home1.png"), label: "Home"),
-        BottomNavigationBarItem(icon:Uihelper.customImage(img: "shopping-bag1.png"), label: "Cart"),
-        BottomNavigationBarItem(icon:Uihelper.customImage(img: "category1.png"), label : "Categories"),
-        BottomNavigationBarItem(icon:Uihelper.customImage(img: "printer1.png"), label : "Print"),
-      ], type: BottomNavigationBarType.fixed,currentIndex: currentIndex,onTap: (index){
-        setState(() {
-          
-          currentIndex = index;
-        });
-
-      }),
-      
     );
   }
 }
